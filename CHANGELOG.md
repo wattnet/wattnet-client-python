@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.0](https://github.com/wattnet/wattnet-client-python/compare/v1.0.0...v1.0.0) (2026-12-08)
+
+
+### Build System
+
+* **deps:** bump filelock from 4.2.10 to 4.3.0 ([#35](https://github.com/wattnet/wattnet-client-python/issues/35)) ([64176b5](https://github.com/wattnet/wattnet-client-python/commit/64176b54e021923ea91c54a418d2dee074de81aa))
+* **deps:** bump tox ([#34](https://github.com/wattnet/wattnet-client-python/issues/34)) ([35add8f](https://github.com/wattnet/wattnet-client-python/commit/35add8fead6ac36a912a54ac00e2cce4c1cb167c))
+
 ## [1.0.0](https://github.com/wattnet/wattnet-client-python/compare/v1.0.0...v1.0.0) (2026-11-26)
 
 
