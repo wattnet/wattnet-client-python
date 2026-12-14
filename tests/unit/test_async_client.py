@@ -14,6 +14,7 @@ from typing import Dict, List
 import aiohttp
 import pytest
 
+import wattnet.client
 from wattnet.client import AsyncWattnetRawClient
 from wattnet.client.async_auth import AsyncClientCredentialsTokenProvider
 from wattnet.client.exceptions import (
@@ -60,6 +61,54 @@ def test_async_client_does_not_import_pandas():
         "assert 'pandas' not in sys.modules"
     )
     subprocess.run([sys.executable, "-c", code], check=True)
+
+
+def test_base_install_works_without_optional_dependencies():
+    code = """
+import sys
+sys.modules["pandas"] = sys.modules["aiohttp"] = None
+import wattnet.client
+from wattnet.client import *
+WattnetRawClient(token="t")
+for name, extra in [
+    ("WattnetClient", "pandas"),
+    ("AsyncWattnetClient", "pandas,async"),
+    ("AsyncWattnetRawClient", "async"),
+]:
+    try:
+        getattr(wattnet.client, name)
+    except ImportError as error:
+        assert f"wattnet-client[{extra}" in str(error), error
+    else:
+        raise AssertionError(name)
+"""
+    subprocess.run([sys.executable, "-c", code], check=True)
+
+
+# In-process twin of the test above: coverage does not follow the subprocess.
+@pytest.mark.parametrize(
+    "name, module, missing, extra",
+    [
+        ("WattnetClient", "client", "pandas", "pandas"),
+        ("AsyncWattnetClient", "async_client", "pandas", "pandas,async"),
+        ("AsyncWattnetRawClient", "async_raw_client", "aiohttp", "async"),
+    ],
+)
+def test_missing_dependency_names_the_extra(
+    monkeypatch, name, module, missing, extra
+):
+    monkeypatch.delitem(sys.modules, f"wattnet.client.{module}", raising=False)
+    monkeypatch.setitem(sys.modules, missing, None)
+    with pytest.raises(ImportError) as error:
+        wattnet.client.__getattr__(name)
+    assert f"wattnet-client[{extra}]" in str(error.value)
+
+
+def test_unrelated_import_errors_are_not_rewritten(monkeypatch):
+    monkeypatch.delitem(sys.modules, "wattnet.client.client", raising=False)
+    monkeypatch.setitem(sys.modules, "wattnet.client.decorators", None)
+    with pytest.raises(ModuleNotFoundError, match="decorators"):
+        wattnet.client.__getattr__("WattnetClient")
 
 
 # -- requests -------------------------------------------------------------
