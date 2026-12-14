@@ -7,7 +7,7 @@
 The notebook's cells are generated from `_build_notebook.py` (not part of the published package) rather than edited by hand, so the source stays readable and diffable. To add or change a cell, edit `_build_notebook.py` and rebuild:
 
 ```bash
-poetry install --with examples
+poetry install --all-extras --with examples
 poetry run python examples/_build_notebook.py
 ```
 

@@ -62,6 +62,28 @@ def test_async_client_does_not_import_pandas():
     subprocess.run([sys.executable, "-c", code], check=True)
 
 
+def test_base_install_works_without_optional_dependencies():
+    code = """
+import sys
+sys.modules["pandas"] = sys.modules["aiohttp"] = None
+import wattnet.client
+from wattnet.client import *
+WattnetRawClient(token="t")
+for name, extra in [
+    ("WattnetClient", "pandas"),
+    ("AsyncWattnetClient", "pandas,async"),
+    ("AsyncWattnetRawClient", "async"),
+]:
+    try:
+        getattr(wattnet.client, name)
+    except ImportError as error:
+        assert f"wattnet-client[{extra}" in str(error), error
+    else:
+        raise AssertionError(name)
+"""
+    subprocess.run([sys.executable, "-c", code], check=True)
+
+
 # -- requests -------------------------------------------------------------
 
 

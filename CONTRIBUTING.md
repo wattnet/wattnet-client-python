@@ -20,7 +20,7 @@ Thank you for your interest in contributing. This document covers how to set up 
 2. Install all dependency groups:
 
    ```bash
-   poetry install --with dev,test,lint,types,security
+   poetry install --all-extras --with dev,test,lint,types,security
    ```
 
 3. Install the pre-commit hooks:
