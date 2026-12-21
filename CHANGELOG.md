@@ -1,5 +1,24 @@
 # Changelog
 
+## [2.0.0](https://github.com/wattnet/wattnet-client-python/compare/v1.0.0...v2.0.0) (2026-12-21)
+
+
+### ⚠ BREAKING CHANGES
+
+* the base install only depends on requests. Install wattnet-client[pandas] for DataFrames, wattnet-client[async] for the async clients, or wattnet-client[all] for both.
+
+### Features
+
+* make pandas and aiohttp optional dependencies ([#38](https://github.com/wattnet/wattnet-client-python/issues/38)) ([43037cf](https://github.com/wattnet/wattnet-client-python/commit/43037cf74b05694fec25821901b5f83a9b8c7ba6))
+
+
+### Build System
+
+* **deps:** bump filelock from 4.2.10 to 4.3.0 ([#35](https://github.com/wattnet/wattnet-client-python/issues/35)) ([64176b5](https://github.com/wattnet/wattnet-client-python/commit/64176b54e021923ea91c54a418d2dee074de81aa))
+* **deps:** bump the dev-dependencies group with 3 updates ([#37](https://github.com/wattnet/wattnet-client-python/issues/37)) ([7df9810](https://github.com/wattnet/wattnet-client-python/commit/7df9810fdd2b9df3f68c384d9733161dc48b6316))
+* **deps:** bump the dev-dependencies group with 3 updates ([#39](https://github.com/wattnet/wattnet-client-python/issues/39)) ([0248ab8](https://github.com/wattnet/wattnet-client-python/commit/0248ab885d1779da28777fe4a1e7f5cdc15a3daa))
+* **deps:** bump tox ([#34](https://github.com/wattnet/wattnet-client-python/issues/34)) ([35add8f](https://github.com/wattnet/wattnet-client-python/commit/35add8fead6ac36a912a54ac00e2cce4c1cb167c))
+
 ## [1.0.0](https://github.com/wattnet/wattnet-client-python/compare/v1.0.0...v1.0.0) (2026-11-26)
 
 
