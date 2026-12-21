@@ -55,12 +55,12 @@ responses = ">=0.25,<0.27"
 pytest-asyncio = ">=1.0,<2.0"
 
 [tool.poetry.group.dev.dependencies]
-tox = "^4.16.0"
+tox = "^4.70.0"
 tox-gh-actions = "^3.0"
 pre-commit = "^4.0"
 
 [tool.poetry.group.lint.dependencies]
-ruff = "^0.17.2"
+ruff = "^0.17.8"
 
 [tool.poetry.group.security.dependencies]
 bandit = "^1.9.0"
@@ -69,7 +69,7 @@ bandit = "^1.9.0"
 deptry = ">=0.23"
 
 [tool.poetry.group.types.dependencies]
-mypy = "^2.0"
+mypy = "^2.5"
 types-requests = "^2.31.0"
 
 [tool.poetry.group.examples.dependencies]
