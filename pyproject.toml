@@ -55,7 +55,7 @@ responses = ">=0.25,<0.27"
 pytest-asyncio = ">=1.0,<2.0"
 
 [tool.poetry.group.dev.dependencies]
-tox = "^4.70.0"
+tox = "^4.71.1"
 tox-gh-actions = "^3.0"
 pre-commit = "^4.0"
 
